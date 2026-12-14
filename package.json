@@ -1,0 +1,1 @@
+{"name":"wedding-vendors","version":"0.1.0","private":true,"type":"module","scripts":{"dev":"astro dev","build":"astro build && node scripts/check-modesty.mjs","check":"node scripts/check-modesty.mjs"},"dependencies":{"astro":"^7.5.1"}}
