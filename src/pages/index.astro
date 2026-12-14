@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { categories, cities } from '../lib/data.js';
+---
+<Base title="אתר ארגון חתונה">
+<h1>אנשי מקצוע וחנויות לחתונה ולבית החדש, במקום אחד</h1>
+<p>בוחרים תחום ועיר, ורואים רשימה מסודרת. בלי הרשמה.</p>
+<form id="f" action="/c/makeup/">
+<label for="cat">מה את מחפשת?</label>
+<select id="cat">{categories.map((c) => <option value={c.id}>{c.he}</option>)}</select>
+<label for="city">באיזו עיר?</label>
+<select id="city"><option value="">כל הערים</option>{cities.map((c) => <option value={c.id}>{c.he}</option>)}</select>
+<p><button class="btn solid" type="submit">חיפוש</button></p>
+</form>
+<h2>כל התחומים</h2>
+<ul class="plain">{categories.map((c) => <li class="row"><a href={`/c/${c.id}/`}>{c.he}</a></li>)}</ul>
+<script>
+  const f = document.getElementById('f');
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const cat = document.getElementById('cat').value, city = document.getElementById('city').value;
+    location.href = `/c/${cat}/` + (city ? `?city=${city}` : '');
+  });
+</script>
+</Base>

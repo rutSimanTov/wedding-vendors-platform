@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { vendors, cityName, catName } from '../../lib/data.js';
+export function getStaticPaths() { return vendors.map((v) => ({ params: { slug: v.slug }, props: { v } })); }
+const { v } = Astro.props;
+const wa = v.contact?.whatsapp, ph = v.contact?.phone;
+---
+<Base title={`${v.name} | אתר ארגון חתונה`}>
+<h1>{v.name}</h1>
+<p class="meta">{v.categories.map(catName).join(', ')} · {v.cities.map(cityName).join(', ')}</p>
+{v.description && <p>{v.description}</p>}
+{v.priceRange && <p><strong>טווח מחירים:</strong> {v.priceRange.min}-{v.priceRange.max} ₪ ({v.priceRange.source === 'brides' ? 'לפי כלות' : 'לפי הספק'})</p>}
+<p>
+{wa && <a class="btn solid" href={`https://wa.me/972${wa.replace(/^0/, '')}`}>וואטסאפ</a>}{' '}
+{ph && <a class="btn solid" href={`tel:${ph}`}>חיוג</a>}
+</p>
+{v.images.length > 0 && <p><a class="btn" href={`/v/${v.slug}/photos/`}>לתמונות</a></p>}
+<p><a href="/">חזרה לחיפוש</a></p>
+</Base>

@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { categories, cities, vendors, cityName } from '../../lib/data.js';
+export function getStaticPaths() { return categories.map((c) => ({ params: { category: c.id }, props: { cat: c } })); }
+const { cat } = Astro.props;
+const list = vendors.filter((v) => v.categories.includes(cat.id));
+---
+<Base title={`${cat.he} | אתר ארגון חתונה`}>
+<h1>{cat.he}</h1>
+<label for="cf">סינון לפי עיר</label>
+<select id="cf"><option value="">כל הערים</option>{cities.map((c) => <option value={c.id}>{c.he}</option>)}</select>
+<ul class="plain" id="list">
+{list.map((v) => (
+  <li class="row" data-cities={v.cities.join(' ')}>
+    <a href={`/v/${v.slug}/`}>{v.name}</a>
+    <p class="meta">{v.cities.map(cityName).join(', ')}{v.priceRange ? ` · ${v.priceRange.min}-${v.priceRange.max} ₪` : ''}</p>
+  </li>))}
+</ul>
+{list.length === 0 && <p class="note">עדיין אין כאן אנשי מקצוע. הרשימה מתמלאת בהדרגה.</p>}
+<p id="none" class="note" hidden>אין תוצאות בעיר הזו. נסי עיר אחרת.</p>
+<script>
+  const sel = document.getElementById('cf'), rows = [...document.querySelectorAll('#list .row')], none = document.getElementById('none');
+  const apply = () => { const c = sel.value; let n = 0;
+    rows.forEach((r) => { const ok = !c || r.dataset.cities.split(' ').includes(c); r.hidden = !ok; if (ok) n++; });
+    none.hidden = !(rows.length && n === 0); };
+  sel.value = new URLSearchParams(location.search).get('city') || '';
+  sel.addEventListener('change', apply); apply();
+</script>
+</Base>

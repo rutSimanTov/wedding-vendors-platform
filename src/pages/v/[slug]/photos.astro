@@ -1,0 +1,12 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { vendors } from '../../../lib/data.js';
+export function getStaticPaths() { return vendors.filter((v) => v.images.length).map((v) => ({ params: { slug: v.slug }, props: { v } })); }
+const { v } = Astro.props;
+---
+<Base title={`תמונות: ${v.name}`} noindex={true}>
+<p><a class="btn" href={`/v/${v.slug}/`}>חזרה לדף הספק</a></p>
+<h1>תמונות: {v.name}</h1>
+{v.images.map((i) => <img src={`/img/${v.slug}/${i.n}.webp`} alt={i.alt} width="800" height="1000" loading="lazy" decoding="async" />)}
+<p><a class="btn" href={`/v/${v.slug}/`}>חזרה לדף הספק</a></p>
+</Base>
